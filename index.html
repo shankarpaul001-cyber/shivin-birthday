@@ -20,9 +20,12 @@ body{background:#ececec;display:grid;place-items:center;overflow:hidden;font-fam
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 .bg{position:absolute;left:0;top:0;width:595px;height:842px;overflow:hidden;pointer-events:none}
 .bg i{position:absolute;display:block;border-radius:50%;will-change:transform}
-.b1{width:520px;height:520px;left:-150px;top:-130px;background:radial-gradient(circle,rgba(220,54,32,.17),rgba(220,54,32,0) 68%)}
-.b2{width:560px;height:560px;left:190px;top:400px;background:radial-gradient(circle,rgba(31,79,163,.14),rgba(31,79,163,0) 68%)}
-.b3{width:480px;height:480px;left:60px;top:250px;background:radial-gradient(circle,rgba(255,184,28,.22),rgba(255,184,28,0) 68%)}
+.rays{width:1200px;height:1200px;left:-303px;top:-362px;background:repeating-conic-gradient(from 0deg,rgba(255,190,165,0) 0deg,rgba(255,190,165,.26) 6deg,rgba(255,190,165,0) 12deg,rgba(168,202,255,0) 12deg,rgba(168,202,255,.22) 18deg,rgba(168,202,255,0) 24deg);-webkit-mask-image:radial-gradient(circle,rgba(0,0,0,.95) 0,rgba(0,0,0,0) 58%);mask-image:radial-gradient(circle,rgba(0,0,0,.95) 0,rgba(0,0,0,0) 58%);animation:spin 140s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.rays{animation:none}}
+.b1{width:560px;height:560px;left:-190px;top:-170px;background:radial-gradient(circle,rgba(255,176,150,.36),rgba(255,176,150,0) 70%)}
+.b2{width:600px;height:600px;left:230px;top:330px;background:radial-gradient(circle,rgba(150,190,255,.34),rgba(150,190,255,0) 70%)}
+.b3{width:520px;height:520px;left:-170px;top:470px;background:radial-gradient(circle,rgba(214,176,255,.26),rgba(214,176,255,0) 70%)}
 .bg .sp{opacity:0}
 .bg canvas{position:absolute;left:0;top:0;width:595px;height:842px}
 .t{position:absolute;left:0;width:595px;text-align:center;text-transform:uppercase;white-space:nowrap}
@@ -61,7 +64,7 @@ html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
 </style></head>
 <body>
 <div class="frame" id="frame"><main class="card" id="card" aria-label="Birthday invitation for Shivin">
-<div class="bg" aria-hidden="true"><i class="b1"></i><i class="b2"></i><i class="b3"></i><canvas id="fw" width="595" height="842"></canvas></div>
+<div class="bg" aria-hidden="true"><i class="rays"></i><i class="b1"></i><i class="b2"></i><i class="b3"></i><canvas id="fw" width="595" height="842"></canvas></div>
 <div class="t r invited" data-w="199"><span class="fit">Heroes, you’re invited</span></div>
 <div class="t s hello" data-w="189"><span class="line"><span class="fit">Calling All</span></span><span class="line"><span class="fit">Heros!</span></span></div>
 <div class="t s name" data-w="335"><span class="fit" id="name">Shivin</span></div>
@@ -1043,10 +1046,10 @@ function fwStart(){if(reduce||fwRun)return;fwRun=true;fwLast=performance.now();f
 
 // ---- Soft drifting background + twinkles ----
 function bgAnim(){
- [['.b1',50,40,1.18,13],['.b2',-60,-50,1.15,16],['.b3',40,-60,1.2,11]].forEach(([s,x,y,sc,d],i)=>gsap.to(s,{x,y,scale:sc,duration:d,ease:'sine.inOut',yoyo:true,repeat:-1,delay:i*.6}));
+ [['.b1',70,50,1.2,15],['.b2',-70,-60,1.18,18],['.b3',60,-70,1.22,13]].forEach(([s,x,y,sc,d],i)=>gsap.to(s,{x,y,scale:sc,duration:d,ease:'sine.inOut',yoyo:true,repeat:-1,delay:i*.6}));
  const wrap=$('.bg');
- for(let i=0;i<16;i++){const e=document.createElement('i'),z=3+Math.random()*4;e.className='sp';
-  e.style.cssText='width:'+z+'px;height:'+z+'px;left:'+Math.random()*580+'px;top:'+Math.random()*820+'px;background:'+FWC[i%FWC.length];wrap.appendChild(e);
+ const SP=['#ff9d8a','#8fb8ff','#ffc857','#c9a7ff'];for(let i=0;i<14;i++){const e=document.createElement('i'),z=3+Math.random()*4;e.className='sp';
+  e.style.cssText='width:'+z+'px;height:'+z+'px;left:'+Math.random()*580+'px;top:'+Math.random()*820+'px;background:'+SP[i%SP.length];wrap.appendChild(e);
   gsap.fromTo(e,{opacity:0,y:0},{opacity:.55,y:-26,duration:2.4+Math.random()*2,ease:'sine.inOut',yoyo:true,repeat:-1,delay:Math.random()*3})}}
 
 // ---- Heroes glide in from outside, hover, glide out, repeat. Characters whose artwork is cropped
